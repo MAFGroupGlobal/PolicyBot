@@ -1,0 +1,8 @@
+runtime: python311
+
+env_variables:
+  SECRET_KEY: "your-production-secret-key-here"
+
+automatic_scaling:
+  min_instances: 1
+  max_instances: 10

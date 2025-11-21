@@ -1,0 +1,9 @@
+flask
+google-genai
+google-cloud-storage
+google-cloud-resource-manager
+python-dotenv
+requests
+beautifulsoup4
+google-generativeai
+gunicorn

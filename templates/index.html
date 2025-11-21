@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MAF Policy Compliance Agent - Campaign Ban Prevention and Destination Compliance System">
+    <title>MAF Policy Compliance Agent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% if session.user %}
+    <div class="app-container">
+        <div class="header">
+            <h1>MAF POLICY AGENT</h1>
+            <div class="header-controls">
+                <span class="user-greeting">Hi {{ session.user.email.split('@')[0] }}</span>
+                <button class="clear-session-btn" onclick="clearSession()">Clear Session</button>
+                <button class="logout-btn" onclick="logout()">Sign Out</button>
+            </div>
+        </div>
+        <div class="chat-container" id="chatContainer">
+            <div class="message bot-message">
+                <strong>Welcome to MAF Policy Compliance Agent</strong><br>
+                I help analyze campaigns and destination URLs for compliance issues. Upload your materials or paste URLs to get started.
+            </div>
+        </div>
+        <div class="input-container">
+            <div class="file-upload-area hidden" id="fileUploadArea">
+                <div class="file-preview" id="filePreview"></div>
+                <button class="remove-file-btn" id="removeFileBtn" onclick="removeFile()" aria-label="Remove files">✕</button>
+            </div>
+            <div class="input-row">
+                <input type="file" id="fileInput" class="hidden" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv" multiple onchange="handleFileSelect(event)" aria-label="Upload files for compliance analysis">
+                <button class="attach-btn" id="attachBtn" onclick="document.getElementById('fileInput').click()" aria-label="Attach files"></button>
+                <textarea class="message-input" id="messageInput" placeholder="Provide details for compliance analysis" aria-label="Message input"></textarea>
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()" aria-label="Send message">Send</button>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="app-container">
+        <div class="login-container">
+            <div class="login-left">
+                <div class="compliance-icon"></div>
+                <h1 class="login-title">MAF POLICY AGENT</h1>
+                <p class="login-subtitle">Campaign Ban Prevention + Destination Compliance System</p>
+            </div>
+            <div class="login-right">
+                <div class="auth-card">
+                    <h2 class="auth-title">Secure Access</h2>
+                    <input type="email" id="emailInput" class="email-input" placeholder="Enter your email for enhanced campaign compliance access">
+                    <button class="login-btn" onclick="login()">Sign In</button>
+                    <div id="loginStatus" class="status-message hidden"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
